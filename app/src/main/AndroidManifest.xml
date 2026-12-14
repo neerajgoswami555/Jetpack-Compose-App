@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApp">
+
+
+        <!--android:name=".c0_jetpack_compose.MainActivity_JetpackCompose"-->
+        <!--android:name=".c1_"-->
+        <!--android:name=".c2_"-->
+        <!--android:name=".c3_"-->
+        <!--android:name=".c4_"-->
+        <!--android:name=".c5_"-->
+        <!--android:name=".c6_"-->
+        <!--android:name=".c7_splash_Screen.MainActivity_Splash_Screen"-->
+
+        <!--<activity
+            android:name=".c7_splash_Screen.SplashScreenActivity1"
+            android:exported="true"
+            android:theme="@style/Theme.TransparentPreviewActivity"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>-->
+
+        <!--<activity
+            android:name=".c7_splash_Screen.MainActivity_Splash"
+            android:exported="true"
+            android:theme="@style/Theme.MyApp"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>-->
+
+        <activity
+            android:name=".MainActivity_JetpackCompose"
+            android:exported="true"
+            android:theme="@style/Theme.MyApp"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </application>
+
+</manifest>
