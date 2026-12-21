@@ -39,6 +39,13 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // Bundles the .kt source files as assets so the app can show each demo's code
+    sourceSets {
+        getByName("main") {
+            assets.srcDir("src/main/java")
+        }
+    }
 }
 
 
@@ -51,7 +58,13 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // ViewModel + collectAsStateWithLifecycle for Compose
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation.compose)
+    // Coil: loads images from a URL (AsyncImage)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
