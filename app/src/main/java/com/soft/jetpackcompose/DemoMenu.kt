@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.PanTool
 import androidx.compose.material.icons.filled.Brush
@@ -95,13 +96,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.soft.jetpackcompose.R
-import com.soft.jetpackcompose.jetpack_compose.basics.buttonvariants.ButtonStyleExample
-import com.soft.jetpackcompose.jetpack_compose.basics.buttonvariants.ButtonTypesExample
-import com.soft.jetpackcompose.jetpack_compose.basics.buttonvariants.ButtonWithIconExample
-import com.soft.jetpackcompose.jetpack_compose.basics.buttonvariants.FabExample
-import com.soft.jetpackcompose.jetpack_compose.basics.imageextras.ContentScaleExample
-import com.soft.jetpackcompose.jetpack_compose.basics.imageextras.ImageShapeExample
-import com.soft.jetpackcompose.jetpack_compose.basics.imageextras.NetworkImageExample
+import com.soft.jetpackcompose.jetpack_compose.basics.buttons.ButtonStyleExample
+import com.soft.jetpackcompose.jetpack_compose.basics.buttons.ButtonTypesExample
+import com.soft.jetpackcompose.jetpack_compose.basics.buttons.ButtonWithIconExample
+import com.soft.jetpackcompose.jetpack_compose.basics.buttons.FabExample
+import com.soft.jetpackcompose.jetpack_compose.basics.image.ContentScaleExample
+import com.soft.jetpackcompose.jetpack_compose.basics.image.ImageShapeExample
+import com.soft.jetpackcompose.jetpack_compose.basics.image.NetworkImageExample
 import com.soft.jetpackcompose.jetpack_compose.basics.progress.CircularProgressExample
 import com.soft.jetpackcompose.jetpack_compose.basics.progress.DownloadProgressExample
 import com.soft.jetpackcompose.jetpack_compose.basics.progress.LinearProgressExample
@@ -185,21 +186,21 @@ import com.soft.jetpackcompose.jetpack_compose.basics.buttons.ButtonExample
 import com.soft.jetpackcompose.jetpack_compose.basics.buttons.IconButtonExample
 import com.soft.jetpackcompose.jetpack_compose.basics.buttons.LoginScreen
 import com.soft.jetpackcompose.jetpack_compose.basics.buttons.TextButtonExample
-import com.soft.jetpackcompose.jetpack_compose.basics.imageicon.IConExample
-import com.soft.jetpackcompose.jetpack_compose.basics.imageicon.ImageExample
-import com.soft.jetpackcompose.jetpack_compose.basics.outlinedtextfield.P3_TextFieldOutLineExample
+import com.soft.jetpackcompose.jetpack_compose.basics.icon.IConExample
+import com.soft.jetpackcompose.jetpack_compose.basics.image.ImageExample
+import com.soft.jetpackcompose.jetpack_compose.basics.textfield.P3_TextFieldOutLineExample
 import com.soft.jetpackcompose.jetpack_compose.basics.selection.CheckboxExample
 import com.soft.jetpackcompose.jetpack_compose.basics.selection.RadioButtonExample
 import com.soft.jetpackcompose.jetpack_compose.basics.selection.SliderExample
 import com.soft.jetpackcompose.jetpack_compose.basics.selection.SwitchExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textstyling.AnnotatedStringExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textstyling.TextOverflowExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textstyling.TextStyleExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textstyling.TypographyExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textfieldextras.ErrorStateExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textfieldextras.IconTextFieldExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textfieldextras.KeyboardOptionsExample
-import com.soft.jetpackcompose.jetpack_compose.basics.textfieldextras.PasswordFieldExample
+import com.soft.jetpackcompose.jetpack_compose.basics.text.AnnotatedStringExample
+import com.soft.jetpackcompose.jetpack_compose.basics.text.TextOverflowExample
+import com.soft.jetpackcompose.jetpack_compose.basics.text.TextStyleExample
+import com.soft.jetpackcompose.jetpack_compose.basics.text.TypographyExample
+import com.soft.jetpackcompose.jetpack_compose.basics.textfield.ErrorStateExample
+import com.soft.jetpackcompose.jetpack_compose.basics.textfield.IconTextFieldExample
+import com.soft.jetpackcompose.jetpack_compose.basics.textfield.KeyboardOptionsExample
+import com.soft.jetpackcompose.jetpack_compose.basics.textfield.PasswordFieldExample
 import com.soft.jetpackcompose.jetpack_compose.basics.spacingmodifiers.ClickableBorderExample
 import com.soft.jetpackcompose.jetpack_compose.basics.spacingmodifiers.DividerExample
 import com.soft.jetpackcompose.jetpack_compose.basics.spacingmodifiers.SpacerExample
@@ -236,27 +237,42 @@ private class Group(
 
 // To add a practice screen: create the file in the group's folder, then add an Example here.
 private val groups = listOf(
-    Group("Basics", "Text", "text/", Icons.Filled.TextFields, listOf(
+    Group("Basics", "TextExamples", "text/", Icons.Filled.TextFields, listOf(
         Example("TextExample1", "basics/text/TextExample1.kt") { TextExample1() },
         Example("TextExample2", "basics/text/TextExample2.kt") { Greeting("Android") },
-        Example("TextWithParameter", "basics/text/TextExampleWithParameter.kt") { TextExampleParameter("Neeraj") }
+        Example("TextWithParameter", "basics/text/TextExampleWithParameter.kt") { TextExampleParameter("Neeraj") },
+        Example("TextStyleExample", "basics/text/TextStyleExample.kt") { TextStyleExample() },
+        Example("TextOverflowExample", "basics/text/TextOverflowExample.kt") { TextOverflowExample() },
+        Example("AnnotatedStringExample", "basics/text/AnnotatedStringExample.kt") { AnnotatedStringExample() },
+        Example("TypographyExample", "basics/text/TypographyExample.kt") { TypographyExample() }
     )),
-    Group("Basics", "TextField", "textfield/", Icons.Filled.Edit, listOf(
+    Group("Basics", "TextFieldExamples", "textfield/", Icons.Filled.Edit, listOf(
         Example("TextFieldExample", "basics/textfield/TextFieldExample.kt") { P2_TextFieldExample() },
-        Example("TextFieldExample2", "basics/textfield/TextFieldExample2.kt") { TextFieldExample2() }
+        Example("TextFieldExample2", "basics/textfield/TextFieldExample2.kt") { TextFieldExample2() },
+        Example("TextFieldOutLineExample", "basics/textfield/TextFieldOutLineExample.kt") { P3_TextFieldOutLineExample() },
+        Example("PasswordFieldExample", "basics/textfield/PasswordFieldExample.kt") { PasswordFieldExample() },
+        Example("KeyboardOptionsExample", "basics/textfield/KeyboardOptionsExample.kt") { KeyboardOptionsExample() },
+        Example("IconTextFieldExample", "basics/textfield/IconTextFieldExample.kt") { IconTextFieldExample() },
+        Example("ErrorStateExample", "basics/textfield/ErrorStateExample.kt") { ErrorStateExample() }
     )),
-    Group("Basics", "Outlined TextField", "outlinedtextfield/", Icons.Filled.BorderColor, listOf(
-        Example("TextFieldOutLineExample", "basics/outlinedtextfield/TextFieldOutLineExample.kt") { P3_TextFieldOutLineExample() }
+    Group("Basics", "ImageExamples", "image/", Icons.Filled.Image, listOf(
+        Example("ImageExample", "basics/image/ImageExample.kt") { ImageExample() },
+        Example("ContentScaleExample", "basics/image/ContentScaleExample.kt") { ContentScaleExample() },
+        Example("ImageShapeExample", "basics/image/ImageShapeExample.kt") { ImageShapeExample() },
+        Example("NetworkImageExample", "basics/image/NetworkImageExample.kt") { NetworkImageExample() }
     )),
-    Group("Basics", "Image and Icon", "imageicon/", Icons.Filled.Image, listOf(
-        Example("ImageExample", "basics/imageicon/ImageExample.kt") { ImageExample() },
-        Example("IconExample", "basics/imageicon/IconExample.kt") { IConExample() }
+    Group("Basics", "Icon", "icon/", Icons.Filled.Star, listOf(
+        Example("IconExample", "basics/icon/IconExample.kt") { IConExample() }
     )),
-    Group("Basics", "Buttons", "buttons/", Icons.Filled.SmartButton, listOf(
+    Group("Basics", "ButtonExamples", "buttons/", Icons.Filled.SmartButton, listOf(
         Example("ButtonExample", "basics/buttons/ButtonExample.kt") { ButtonExample() },
         Example("LoginScreen", "basics/buttons/LoginScreen.kt") { LoginScreen() },
         Example("TextButtonExample", "basics/buttons/TextButtonExample.kt") { TextButtonExample() },
-        Example("IconButtonExample", "basics/buttons/IconButtonExample.kt") { IconButtonExample() }
+        Example("IconButtonExample", "basics/buttons/IconButtonExample.kt") { IconButtonExample() },
+        Example("ButtonTypesExample", "basics/buttons/ButtonTypesExample.kt") { ButtonTypesExample() },
+        Example("ButtonWithIconExample", "basics/buttons/ButtonWithIconExample.kt") { ButtonWithIconExample() },
+        Example("FabExample", "basics/buttons/FabExample.kt") { FabExample() },
+        Example("ButtonStyleExample", "basics/buttons/ButtonStyleExample.kt") { ButtonStyleExample() }
     )),
     Group("Basics", "State", "state/", Icons.Filled.Refresh, listOf(
         Example("CounterExample", "basics/state/CounterExample.kt") { CounterExample() },
@@ -269,34 +285,11 @@ private val groups = listOf(
         Example("RadioButtonExample", "basics/selection/RadioButtonExample.kt") { RadioButtonExample() },
         Example("SliderExample", "basics/selection/SliderExample.kt") { SliderExample() }
     )),
-    Group("Basics", "Text styling", "textstyling/", Icons.Filled.FormatBold, listOf(
-        Example("TextStyleExample", "basics/textstyling/TextStyleExample.kt") { TextStyleExample() },
-        Example("TextOverflowExample", "basics/textstyling/TextOverflowExample.kt") { TextOverflowExample() },
-        Example("AnnotatedStringExample", "basics/textstyling/AnnotatedStringExample.kt") { AnnotatedStringExample() },
-        Example("TypographyExample", "basics/textstyling/TypographyExample.kt") { TypographyExample() }
-    )),
-    Group("Basics", "TextField extras", "textfieldextras/", Icons.Filled.Lock, listOf(
-        Example("PasswordFieldExample", "basics/textfieldextras/PasswordFieldExample.kt") { PasswordFieldExample() },
-        Example("KeyboardOptionsExample", "basics/textfieldextras/KeyboardOptionsExample.kt") { KeyboardOptionsExample() },
-        Example("IconTextFieldExample", "basics/textfieldextras/IconTextFieldExample.kt") { IconTextFieldExample() },
-        Example("ErrorStateExample", "basics/textfieldextras/ErrorStateExample.kt") { ErrorStateExample() }
-    )),
     Group("Basics", "Spacing and modifiers", "spacingmodifiers/", Icons.Filled.Straighten, listOf(
         Example("DividerExample", "basics/spacingmodifiers/DividerExample.kt") { DividerExample() },
         Example("SpacerExample", "basics/spacingmodifiers/SpacerExample.kt") { SpacerExample() },
         Example("ClickableBorderExample", "basics/spacingmodifiers/ClickableBorderExample.kt") { ClickableBorderExample() },
         Example("WeightExample", "basics/spacingmodifiers/WeightExample.kt") { WeightExample() }
-    )),
-    Group("Basics", "Button variants", "buttonvariants/", Icons.Filled.TouchApp, listOf(
-        Example("ButtonTypesExample", "basics/buttonvariants/ButtonTypesExample.kt") { ButtonTypesExample() },
-        Example("ButtonWithIconExample", "basics/buttonvariants/ButtonWithIconExample.kt") { ButtonWithIconExample() },
-        Example("FabExample", "basics/buttonvariants/FabExample.kt") { FabExample() },
-        Example("ButtonStyleExample", "basics/buttonvariants/ButtonStyleExample.kt") { ButtonStyleExample() }
-    )),
-    Group("Basics", "Image extras", "imageextras/", Icons.Filled.PhotoLibrary, listOf(
-        Example("ContentScaleExample", "basics/imageextras/ContentScaleExample.kt") { ContentScaleExample() },
-        Example("ImageShapeExample", "basics/imageextras/ImageShapeExample.kt") { ImageShapeExample() },
-        Example("NetworkImageExample", "basics/imageextras/NetworkImageExample.kt") { NetworkImageExample() }
     )),
     Group("Basics", "Progress indicators", "progress/", Icons.Filled.HourglassTop, listOf(
         Example("CircularProgressExample", "basics/progress/CircularProgressExample.kt") { CircularProgressExample() },
@@ -318,7 +311,12 @@ private val groups = listOf(
         Example("RowLayout", "layouts/row/RowLayout.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.RowLayout() },
         Example("ColumnLayout", "layouts/row/ColumnLayout.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.ColumnLayout() },
         Example("ColumnLayout2", "layouts/row/ColumnLayout2.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.ColumnLayout2() },
-        Example("VerticalColumnExample", "layouts/row/VerticalColumnExample.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.VerticalColumnExample() }
+        Example("VerticalColumnExample", "layouts/row/VerticalColumnExample.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.VerticalColumnExample() },
+        Example("RowArrangementExample", "layouts/row/RowArrangementExample.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.RowArrangementExample() },
+        Example("RowAlignmentExample", "layouts/row/RowAlignmentExample.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.RowAlignmentExample() },
+        Example("RowWeightExample", "layouts/row/RowWeightExample.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.RowWeightExample() },
+        Example("RowScrollExample", "layouts/row/RowScrollExample.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.RowScrollExample() },
+        Example("RowListItemExample", "layouts/row/RowListItemExample.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.row.RowListItemExample() }
     )),
     Group("Layouts", "Column", "layouts/column/", Icons.Filled.TableRows, listOf(
         Example("ColumnLayout1", "layouts/column/ColumnLayout1.kt") { com.soft.jetpackcompose.jetpack_compose.layouts.column.ColumnLayout1() },
@@ -518,6 +516,11 @@ private fun sectionIcon(section: String): Int = when (section) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DemoMenuScreen(onGroupClick: (group: Int) -> Unit) {
+    // number of each topic in the order it is shown on this page (sections group their topics together)
+    val numbers = remember {
+        groups.withIndex().groupBy { it.value.section }.values.flatten()
+            .mapIndexed { shown, indexed -> indexed.index to shown + 1 }.toMap()
+    }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
@@ -559,7 +562,7 @@ private fun DemoMenuScreen(onGroupClick: (group: Int) -> Unit) {
                     }
                 }
                 items(indexed, key = { it.value.title }) { (g, group) ->
-                    GroupCard(group = group, onClick = { onGroupClick(g) })
+                    GroupCard(number = numbers[g] ?: (g + 1), group = group, onClick = { onGroupClick(g) })
                 }
             }
         }
@@ -568,7 +571,7 @@ private fun DemoMenuScreen(onGroupClick: (group: Int) -> Unit) {
 
 /** A group on the first page: icon, title, number of examples and an arrow. */
 @Composable
-private fun GroupCard(group: Group, onClick: () -> Unit) {
+private fun GroupCard(number: Int, group: Group, onClick: () -> Unit) {
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -584,7 +587,7 @@ private fun GroupCard(group: Group, onClick: () -> Unit) {
                 Icon(group.icon, contentDescription = null, modifier = Modifier.padding(12.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(group.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("$number. ${group.title}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
                     "${group.examples.size} examples",
                     style = MaterialTheme.typography.bodySmall,
